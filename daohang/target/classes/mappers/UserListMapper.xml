@@ -1,0 +1,43 @@
+<!-- src/main/resources/mappers/UserMapper.xml -->
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="gu.project.navigator.mapper.UserListMapper">
+
+  <resultMap id="userListMap" type="gu.project.navigator.model.UserList">
+    <id     property="id"           column="id"/>
+    <result property="userId"         column="user_id"/>
+    <result property="listname"     column="listname"/>
+    <result property="isPublic"        column="is_public"/>
+    <result property="state"        column="state"/>
+    <result property="note"        column="note"/>
+    <result property="created_at"  column="created_at"/>
+    <result property="updated_at"  column="updated_at"/>
+  </resultMap>
+  <insert id="insert"
+          parameterType="gu.project.navigator.model.UserList"
+          useGeneratedKeys="true"
+          keyProperty="id">
+    INSERT INTO user_list (user_id, listname, note)
+    VALUES (#{userId}, #{listname}, #{note})
+  </insert>
+  <update id="update">
+    UPDATE user_list
+    SET listname   = #{listname},
+        note       = #{note},
+        updated_at = CURRENT_TIMESTAMP
+    WHERE id = #{id}
+  </update>
+  <delete id="delete">
+    DELETE FROM user_list WHERE id = #{id}
+  </delete>
+
+
+  <select id="findByUserId" resultType="gu.project.navigator.model.UserList">
+    SELECT * FROM user_list WHERE user_Id = #{userId}
+  </select>
+  <select id="findById" resultType="gu.project.navigator.model.UserList">
+    SELECT * FROM user_list WHERE id = #{id}
+  </select>
+
+</mapper>

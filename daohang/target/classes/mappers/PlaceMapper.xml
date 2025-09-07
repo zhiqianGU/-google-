@@ -1,0 +1,38 @@
+<!-- src/main/resources/mappers/UserMapper.xml -->
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="gu.project.navigator.mapper.PlaceMapper">
+
+  <resultMap id="placeMap" type="gu.project.navigator.model.Place">
+    <id     property="id"       column="id"/>
+    <!-- 普通字段 -->
+    <result property="poiId"    column="poi_id"/>
+    <result property="name"     column="name"/>
+    <result property="latitude" column="latitude"/>
+    <result property="longitude" column="longitude"/>
+    <result property="address"  column="address"/>
+  </resultMap>
+  <select id="findByPoiId" resultMap="placeMap" parameterType="string">
+    SELECT *
+    FROM place
+    WHERE poi_id = #{poiId}
+  </select>
+
+  <!-- 2. 插入新地点，取回自增主键 -->
+  <insert id="insert" parameterType="Place" useGeneratedKeys="true" keyProperty="id">
+    INSERT INTO place (poi_id, name, latitude, longitude, address)
+    VALUES (#{poiId}, #{name}, #{latitude}, #{longitude}, #{address})
+  </insert>
+
+  <!-- 3. 根据 list_id 查所有地点（通过 list_item 关联） -->
+  <select id="findByListId" resultMap="placeMap" parameterType="long">
+    SELECT p.*
+    FROM place p
+           JOIN list_item li ON p.id = li.place_id
+    WHERE li.list_id = #{listId}
+    ORDER BY li.added_at DESC
+  </select>
+
+
+</mapper>

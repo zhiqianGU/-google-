@@ -1,0 +1,34 @@
+<!-- src/main/resources/mappers/UserMapper.xml -->
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="gu.project.navigator.mapper.ListItemMapper">
+
+  <resultMap id="ListItemResultMap" type="gu.project.navigator.model.ListItem">
+    <id     property="id"      column="id"/>
+    <!-- 普通字段 -->
+    <result property="listId"  column="list_id"/>
+    <result property="placeId" column="place_id"/>
+    <result property="note"    column="note"/>
+  </resultMap>
+  <insert id="insert" parameterType="gu.project.navigator.model.ListItem">
+    INSERT INTO list_item (list_id, place_id, note)
+    VALUES (#{listId}, #{placeId}, #{note})
+  </insert>
+  <update id="updateNote">
+    UPDATE list_item
+    SET note       = #{note}
+    WHERE id = #{id}
+  </update>
+  <delete id="deleteById">
+    delete list_item from list_item where id =#{id}
+  </delete>
+    <delete id="deleteByListId">
+      DELETE FROM list_item WHERE list_id = #{listId}
+    </delete>
+  <select id="findById" resultType="gu.project.navigator.model.ListItem">
+    select * FROM list_item WHERE id = #{id}
+  </select>
+
+
+</mapper>

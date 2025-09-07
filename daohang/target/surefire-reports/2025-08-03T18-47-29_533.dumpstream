@@ -1,0 +1,5 @@
+# Created at 2025-08-03T18:47:29.683
+Boot Manifest-JAR contains absolute paths in classpath 'E:\java\javewab项目\daohang\target\test-classes'
+Hint: <argLine>-Djdk.net.URLClassPath.disableClassPathURLCheck=true</argLine>
+'other' has different root
+
